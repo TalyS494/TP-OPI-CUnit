@@ -1,0 +1,6 @@
+test_sujet
+coverage/
+coverage.info
+*.gcno
+*.gcda
+*.gcov
