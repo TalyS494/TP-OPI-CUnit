@@ -17,6 +17,73 @@ static void test_add_int(void)
     CU_ASSERT_EQUAL(resultat, 5);
 }
 
+
+static void test_trois_plus_grandes_general(void){
+    /* arrange : preparer les entrees */
+    int valeurs1[] = {3,10,1,7,5};
+    int taille1 = 5;
+    int plus_grande1[3] = {0};
+
+    int valeurs2[] = {5,5,2,1};
+    int taille2 = 4;
+    int plus_grande2[3] = {0};
+
+    int valeurs3[] = {-3,-7,-5,4,6};
+    int taille3 = 5;
+    int plus_grande3[3] = {0};
+    
+    /* act : appeler l'unite */
+    int res_v1 = trois_plus_grandes(valeurs1, taille1, plus_grande1); 
+    int res_v2 = trois_plus_grandes(valeurs2, taille2, plus_grande2); 
+    int res_v3 = trois_plus_grandes(valeurs3, taille3, plus_grande3); 
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, 0);
+    CU_ASSERT_EQUAL(plus_grande1[0], 10);
+    CU_ASSERT_EQUAL(plus_grande1[1], 7);
+    CU_ASSERT_EQUAL(plus_grande1[2], 5);
+
+    CU_ASSERT_EQUAL(res_v2, 0);
+    CU_ASSERT_EQUAL(plus_grande2[0], 5);
+    CU_ASSERT_EQUAL(plus_grande2[1], 5);
+    CU_ASSERT_EQUAL(plus_grande2[2], 2);
+
+    CU_ASSERT_EQUAL(res_v3, 0);
+    CU_ASSERT_EQUAL(plus_grande3[0], 6);
+    CU_ASSERT_EQUAL(plus_grande3[1], 4);
+    CU_ASSERT_EQUAL(plus_grande3[2], -3);
+}   
+
+static void test_trois_plus_grandes_limit(void){
+    /* arrange : preparer les entrees */
+    int valeurs1[] = {10,5,2};
+    int taille1 = 3;
+    int plus_grande1[3] = {0};
+
+    int valeurs4[] = {7,2};
+    int taille4 = 2;
+    int plus_grande4[3] = {0};
+    
+    /* act : appeler l'unite */
+    int res_v1 = trois_plus_grandes(valeurs1, taille1, plus_grande1); 
+    int res_v2 = trois_plus_grandes(NULL, taille1, plus_grande1); 
+    int res_v3 = trois_plus_grandes(valeurs1, taille1, NULL); 
+    int res_v4 = trois_plus_grandes(valeurs4, taille4, plus_grande4); 
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, 0);
+    CU_ASSERT_EQUAL(plus_grande1[0], 10);
+    CU_ASSERT_EQUAL(plus_grande1[1], 5);
+    CU_ASSERT_EQUAL(plus_grande1[2], 2);
+
+    CU_ASSERT_EQUAL(res_v2, -1);
+
+    CU_ASSERT_EQUAL(res_v3, -1);
+
+    CU_ASSERT_EQUAL(res_v4, -1);
+}  
+
+
 static void test_est_premier_general(void){
 
     /* arrange : preparer les entrees */
@@ -188,7 +255,15 @@ int main(void)
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "addition", test_add_int);
-    
+
+    //Exercice 1
+    suite = CU_add_suite("trois_plus_grandes", NULL, NULL);
+    if (suite == NULL){
+        return 1;
+    }
+    CU_add_test(suite, "cas general", test_trois_plus_grandes_general);
+    CU_add_test(suite, "cas limites", test_trois_plus_grandes_limit);
+
     // Exercice 3 
     suite = CU_add_suite("est_premier", NULL, NULL);
     if (suite == NULL){
