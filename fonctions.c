@@ -1,14 +1,39 @@
 #include "fonctions.h"
 #include <stddef.h>
 
-int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes)
-{
+int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes){
+    if (valeurs == NULL || plus_grandes == NULL || taille < 3){
+        return -1;
+    }
+    int ind_max1 = 0;
+    int ind_max2 = -1;
+    int ind_max3 = -1;
+
+    for (int i = 0; i < taille; i++){
+        if(valeurs[i] > valeurs[ind_max1]){
+            ind_max1 = i;
+        }
+    }
+
+    for (int i = 0; i < taille; i++){
+        if(i != ind_max1 && (ind_max2 == -1 || valeurs[i] > valeurs[ind_max2])){
+            ind_max2 = i;
+        }
+    }
+
+    for (int i = 0; i < taille; i++){
+        if(i != ind_max1 &&  i != ind_max2 && (ind_max3 == -1 || valeurs[i] > valeurs[ind_max3])){
+            ind_max3 = i;
+        }
+    }
+    plus_grandes[0] = valeurs[ind_max1];
+    plus_grandes[1] = valeurs[ind_max2];
+    plus_grandes[2] = valeurs[ind_max3];
+
     return 0;
 }
 
-int n_plus_grande_valeur(int *valeurs, int taille,
-                         int nombre, int *plus_grandes)
-{
+int n_plus_grande_valeur(int *valeurs, int taille, int nombre, int *plus_grandes){
     return 0;
 }
 
