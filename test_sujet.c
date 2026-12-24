@@ -85,6 +85,50 @@ static void test_premier_le_plus_proche_limit(void){
 }
 
 
+static void test_est_suite_arithmetique_general(void){
+    /* arrange : preparer les entrees */
+    int valeur1[] = {2, 5, 8, 11};
+    int taile1 = 4;
+    int valeur2[] = {10, 7, 4};
+    int valeur3[] = {2, 2, 2};
+    int valeur4[] = {1, 4, 6};
+    int taille2_3_4 = 3;
+   
+
+
+    /* act : appeler l'unite */
+    int res_v1 = est_suite_arithmetique(valeur1, taile1);
+    int res_v2 = est_suite_arithmetique(valeur2, taille2_3_4);
+    int res_v3 = est_suite_arithmetique(valeur3, taille2_3_4);
+    int res_v4 = est_suite_arithmetique(valeur4, taille2_3_4);
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, 0);
+    CU_ASSERT_EQUAL(res_v2, 0);
+    CU_ASSERT_EQUAL(res_v3, 0);
+    CU_ASSERT_EQUAL(res_v4, 1);
+}
+
+static void test_est_suite_arithmetique_limit(void){
+    /* arrange : preparer les entrees */
+    int valeur1[] ={42};
+    int taile1 = 1;
+    int valeur2[] = {5,10};
+    int taille2 = 2;
+
+    /* act : appeler l'unite */
+    int res_null = est_suite_arithmetique(NULL, 3);
+    int res_vide = est_suite_arithmetique(valeur1, 0);
+    int res_v1 = est_suite_arithmetique(valeur1, taile1);
+    int res_v2 = est_suite_arithmetique(valeur2, taille2);
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_null, -1);
+    CU_ASSERT_EQUAL(res_vide, -1);
+    CU_ASSERT_EQUAL(res_v1, -1);
+    CU_ASSERT_EQUAL(res_v2, 0);
+}
+
+
+
 static void test_a_completer(void)
 {
     /* arrange : preparer les entrees */
@@ -123,6 +167,14 @@ int main(void)
 
     CU_add_test(suite, "cas general", test_premier_le_plus_proche_general);
     CU_add_test(suite, "cas limites", test_premier_le_plus_proche_limit);
+
+    // Exercice 5 
+    suite = CU_add_suite("est_suite_arithmetique", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+
+    CU_add_test(suite, "cas general", test_est_suite_arithmetique_general);
+    CU_add_test(suite, "cas limites", test_est_suite_arithmetique_limit);
 
     // PROTO 
     suite = CU_add_suite("a_completer", NULL, NULL);

@@ -1,4 +1,5 @@
 #include "fonctions.h"
+#include <stddef.h>
 
 int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes)
 {
