@@ -4,3 +4,4 @@ coverage.info
 *.gcno
 *.gcda
 *.gcov
+.vscode/
