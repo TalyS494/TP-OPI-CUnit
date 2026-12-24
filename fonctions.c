@@ -58,7 +58,14 @@ int est_suite_arithmetique(int *valeurs, int taille){
     return 0;
 }
 
-int est_suite_arithmetique_raison(int *valeurs, int taille, int *raison)
-{
-    return 0;
+int est_suite_arithmetique_raison(int *valeurs, int taille, int *raison){
+
+  if (valeurs == NULL || raison == NULL || taille < 2){
+        return -1; 
+    }
+    int res = est_suite_arithmetique(valeurs, taille);
+    if(res == 0){
+        *raison = valeurs[1] - valeurs[0];
+    }
+   return res;
 }
