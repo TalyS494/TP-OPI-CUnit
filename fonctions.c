@@ -23,9 +23,25 @@ int est_premier(int n){
     }
     return 1;
 }
-int premier_le_plus_proche(int n)
-{
-    return 0;
+
+int premier_le_plus_proche(int n){
+    if (est_premier(n)){
+        return n;
+    }
+    if (n <= 2){
+        return 2;
+    }
+    int premier_droit = n;
+    int premier_gauche = n;
+
+    while(!est_premier(premier_droit)){
+        premier_droit++;
+    }
+
+    while (!est_premier(premier_gauche) && premier_gauche >= 2){
+        premier_gauche--;
+    }
+    return (premier_droit - n >= n - premier_gauche)? premier_gauche : premier_droit;
 }
 
 int est_suite_arithmetique(int *valeurs, int taille)
