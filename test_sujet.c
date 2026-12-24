@@ -127,7 +127,44 @@ static void test_est_suite_arithmetique_limit(void){
     CU_ASSERT_EQUAL(res_v2, 0);
 }
 
+static void test_est_suite_arithmetique_raison_general(void)
+{
+    /* arrange : preparer les entrees */
+    int valeur1[] = {2, 5, 8, 11};
+    int taille1 = 4;
+    int raison1;
 
+    int valeur2[] = {1, 4, 6};
+    int taille2 = 3;
+    int raison2;
+
+    /* act : appeler l'unite */
+    int res_v1 = est_suite_arithmetique_raison(valeur1, taille1, &raison1);
+    int res_v2 = est_suite_arithmetique_raison(valeur2, taille2, &raison2);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, 0);
+    CU_ASSERT_EQUAL(raison1, 3);
+    CU_ASSERT_EQUAL(res_v2, 1);
+}
+
+static void test_est_suite_arithmetique_raison_limit(void)
+{
+    /* arrange : preparer les entrees */
+    int valeur1[] = {2};
+    int taille1 = 1;
+    int raison1;
+
+    /* act : appeler l'unite */
+    int res_v1 = est_suite_arithmetique_raison(valeur1, taille1, &raison1);
+    int res_null1 = est_suite_arithmetique_raison(NULL, 3, &raison1);
+    int res_null2 = est_suite_arithmetique_raison(valeur1, taille1, NULL);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, -1);
+    CU_ASSERT_EQUAL(res_null1, -1);
+    CU_ASSERT_EQUAL(res_null2, -1);
+}
 
 static void test_a_completer(void)
 {
@@ -175,6 +212,14 @@ int main(void)
 
     CU_add_test(suite, "cas general", test_est_suite_arithmetique_general);
     CU_add_test(suite, "cas limites", test_est_suite_arithmetique_limit);
+
+    // Exercice 6 
+    suite = CU_add_suite("est_suite_arithmetique_raison", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+
+    CU_add_test(suite, "cas general", test_est_suite_arithmetique_raison_general);
+    CU_add_test(suite, "cas limites", test_est_suite_arithmetique_raison_limit);
 
     // PROTO 
     suite = CU_add_suite("a_completer", NULL, NULL);
