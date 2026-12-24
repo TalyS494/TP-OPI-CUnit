@@ -44,8 +44,16 @@ int premier_le_plus_proche(int n){
     return (premier_droit - n >= n - premier_gauche)? premier_gauche : premier_droit;
 }
 
-int est_suite_arithmetique(int *valeurs, int taille)
-{
+int est_suite_arithmetique(int *valeurs, int taille){
+    if (valeurs == NULL || taille < 2){
+        return -1; 
+    }
+    int raison = valeurs[1] - valeurs[0];
+    for (int i = 0; i < taille -1; i++){
+        if(valeurs[i+1] != raison + valeurs[i]){
+            return 1;
+        }
+    }
     return 0;
 }
 
