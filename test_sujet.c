@@ -53,6 +53,37 @@ static void test_est_premier_limit(void)
     CU_ASSERT_EQUAL(res_n4, 1);
 }
 
+static void test_premier_le_plus_proche_general(void){
+    /* arrange : preparer les entrees */
+    int n1 = 8;
+    int n2 = 10;
+    int n3 = 12;
+
+    /* act : appeler l'unite */
+    int res_n1 = premier_le_plus_proche(n1);
+    int res_n2 = premier_le_plus_proche(n2);
+    int res_n3 = premier_le_plus_proche(n3);
+    /* assert : l'oracle */
+
+    CU_ASSERT_EQUAL(res_n1, 7);
+    CU_ASSERT_EQUAL(res_n2, 11);
+    CU_ASSERT_EQUAL(res_n3, 11);
+}
+
+static void test_premier_le_plus_proche_limit(void){
+    /* arrange : preparer les entrees */
+    int n1 = -6;
+    int n2 = 3;
+
+    /* act : appeler l'unite */
+    int res_n1 = premier_le_plus_proche(n1);
+    int res_n2 = premier_le_plus_proche(n2);
+    /* assert : l'oracle */
+
+    CU_ASSERT_EQUAL(res_n1, 2);
+    CU_ASSERT_EQUAL(res_n2, 3);
+}
+
 
 static void test_a_completer(void)
 {
@@ -85,7 +116,15 @@ int main(void)
     CU_add_test(suite, "cas general", test_est_premier_general);
     CU_add_test(suite, "cas limites", test_est_premier_limit);
 
+    // Exercice 4 
+    suite = CU_add_suite("premier_le_plus_proche", NULL, NULL);
+    if (suite == NULL)
+        return 1;
 
+    CU_add_test(suite, "cas general", test_premier_le_plus_proche_general);
+    CU_add_test(suite, "cas limites", test_premier_le_plus_proche_limit);
+
+    // PROTO 
     suite = CU_add_suite("a_completer", NULL, NULL);
     if (suite == NULL)
         return 1;
