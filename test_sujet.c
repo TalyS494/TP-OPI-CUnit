@@ -117,6 +117,105 @@ static void test_trois_plus_grandes_erreur(void){
     CU_ASSERT_EQUAL(res_v4, -1);
 }  
 
+// Exercice 2 
+
+static void test_n_plus_grande_valeur_general(void)
+{
+    /* arrange : preparer les entrees */
+    int valeurs1[] = {3,10,1,7,5};
+    int taille1 = 5;
+    int nombre1 = 2;
+    int plus_grandes1[2] = {0};
+
+    int valeurs2[] = {5, 5, 2, 1};
+    int taille2 = 4;
+    int nombre2 = 3;
+    int plus_grandes2[3] = {0};
+
+    int valeurs3[] = {-3, -7, -5, 4, 6};
+    int taille3 = 5;
+    int nombre3 = 3;
+    int plus_grandes3[3] = {0};
+ 
+    /* act : appeler l'unite */
+    int res_v1 = n_plus_grande_valeur(valeurs1, taille1, nombre1, plus_grandes1);
+    int res_v2 = n_plus_grande_valeur(valeurs2, taille2, nombre2, plus_grandes2);
+    int res_v3 = n_plus_grande_valeur(valeurs3, taille3, nombre3, plus_grandes3);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, 0);
+    CU_ASSERT_EQUAL(plus_grandes1[0], 10);
+    CU_ASSERT_EQUAL(plus_grandes1[1], 7);
+
+    CU_ASSERT_EQUAL(res_v2, 0);
+    CU_ASSERT_EQUAL(plus_grandes2[0], 5);
+    CU_ASSERT_EQUAL(plus_grandes2[1], 5);
+    CU_ASSERT_EQUAL(plus_grandes2[2], 2);
+
+    CU_ASSERT_EQUAL(res_v3, 0);
+    CU_ASSERT_EQUAL(plus_grandes3[0], 6);
+    CU_ASSERT_EQUAL(plus_grandes3[1], 4);
+    CU_ASSERT_EQUAL(plus_grandes3[2], -3);
+}
+
+static void test_n_plus_grande_valeur_limit(void)
+{
+    /* arrange : preparer les entrees */
+    int valeurs1[] = {3,10,1,7};
+    int taille1 = 4;
+    int nombre1 = 1;
+    int plus_grandes1[1] = {0};
+
+    int valeurs2[] = {2, 9, 4};
+    int taille2 = 3;
+    int nombre2 = 3;
+    int plus_grandes2[3] = {0};
+
+    int valeurs3[] = {42};
+    int taille3 = 1;
+    int nombre3 = 1;
+    int plus_grandes3[1] = {0};
+ 
+    /* act : appeler l'unite */
+    int res_v1 = n_plus_grande_valeur(valeurs1, taille1, nombre1, plus_grandes1);
+    int res_v2 = n_plus_grande_valeur(valeurs2, taille2, nombre2, plus_grandes2);
+    int res_v3 = n_plus_grande_valeur(valeurs3, taille3, nombre3, plus_grandes3);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_v1, 0);
+    CU_ASSERT_EQUAL(plus_grandes1[0], 10);
+   
+
+    CU_ASSERT_EQUAL(res_v2, 0);
+    CU_ASSERT_EQUAL(plus_grandes2[0], 9);
+    CU_ASSERT_EQUAL(plus_grandes2[1], 4);
+    CU_ASSERT_EQUAL(plus_grandes2[2], 2);
+
+    CU_ASSERT_EQUAL(res_v3, 0);
+    CU_ASSERT_EQUAL(plus_grandes3[0], 42);
+}
+
+static void test_n_plus_grande_valeur_erreur(void)
+{
+    /* arrange : preparer les entrees */
+    int valeurs[] = {10,5,2};
+    int taille = 3;
+    int plus_grandes[3] = {0};
+
+    /* act : appeler l'unite */
+    int res_null1 = n_plus_grande_valeur(NULL, taille, 2, plus_grandes);
+    int res_null2 = n_plus_grande_valeur(valeurs, taille, 2, NULL);
+    int res_trop = n_plus_grande_valeur(valeurs, taille, 4, plus_grandes);
+    int res_n0 = n_plus_grande_valeur(valeurs, taille, 0, plus_grandes);
+    int res_t0 = n_plus_grande_valeur(valeurs, 0, 1, plus_grandes);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(res_null1, -1);
+    CU_ASSERT_EQUAL(res_null2, -1);
+    CU_ASSERT_EQUAL(res_trop, -1);
+    CU_ASSERT_EQUAL(res_n0, -1);
+    CU_ASSERT_EQUAL(res_t0, -1);
+}
 
 // Exercice 3 
 
@@ -379,6 +478,15 @@ int main(void)
     CU_add_test(suite, "cas general", test_trois_plus_grandes_general);
     CU_add_test(suite, "cas limites", test_trois_plus_grandes_limit);
     CU_add_test(suite, "cas d'erreur", test_trois_plus_grandes_erreur);
+
+    // Exercice 2 
+       suite = CU_add_suite("n_plus_grande_valeur", NULL, NULL);
+    if (suite == NULL){
+        return 1;
+    }
+    CU_add_test(suite, "cas general", test_n_plus_grande_valeur_general);
+    CU_add_test(suite, "cas limites", test_n_plus_grande_valeur_limit);
+    CU_add_test(suite, "cas d'erreur", test_n_plus_grande_valeur_erreur);
 
     // Exercice 3 
     suite = CU_add_suite("est_premier", NULL, NULL);
