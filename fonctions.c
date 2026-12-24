@@ -1,5 +1,6 @@
 #include "fonctions.h"
 #include <stddef.h>
+#include <stdlib.h>
 
 int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes){
     if (valeurs == NULL || plus_grandes == NULL || taille < 3){
@@ -34,7 +35,30 @@ int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes){
 }
 
 int n_plus_grande_valeur(int *valeurs, int taille, int nombre, int *plus_grandes){
-    
+    if (valeurs == NULL || plus_grandes == NULL || taille <= 0 || nombre <= 0 || nombre > taille){
+        return -1;
+    }
+    int nb_remplis = 0;
+
+    for(int i = 0; i < taille; i++){
+        int v = valeurs[i];
+        int pos = nb_remplis;
+
+        if (nb_remplis < nombre){
+            nb_remplis++;
+        }
+        else if (v <= plus_grandes[nombre - 1]){
+            continue;
+        }
+        else {
+            pos = nombre - 1;
+        }
+        while (pos > 0 && plus_grandes[pos - 1] < v){
+            plus_grandes[pos] = plus_grandes[pos - 1];
+            pos--;
+        }
+        plus_grandes[pos] = v;
+    }
     return 0;
 }
 
